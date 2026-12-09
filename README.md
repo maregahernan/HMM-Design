@@ -23,7 +23,7 @@ npm test          # tests de la función de contacto
    - `PUBLIC_TURNSTILE_SITE_KEY` (variable de build)
    - `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY` (secretos)
    - `CONTACT_TO` (tu email) y `CONTACT_FROM` (por ejemplo `Web <contacto@tu-dominio.com>`)
-5. Cambiá `https://hernanmarega.pages.dev` por tu dominio real en `astro.config.mjs`, `public/robots.txt` y `public/sitemap.xml`.
+5. Cambiá `https://hmm-design.pages.dev` por tu dominio real en `astro.config.mjs`, `public/robots.txt` y `public/sitemap.xml`.
 6. Recomendado: en **Security → WAF → Rate limiting rules**, limitá `/api/contact` (por ejemplo, 5 pedidos por minuto por IP).
 
 ## Seguridad aplicada

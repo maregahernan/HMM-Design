@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://hernanmarega.pages.dev/sitemap.xml
+Sitemap: https://hmm-design.pages.dev/sitemap.xml

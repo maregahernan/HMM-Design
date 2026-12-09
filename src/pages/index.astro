@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { Image } from 'astro:assets';
-import photo from '../assets/hernan-marega.png';
+import photo from '../assets/hernan-marega-recorte.png';
 
 const title = 'HMM · Desarrollo de software a medida';
 const description =
@@ -199,7 +199,7 @@ const jsonLd = JSON.stringify({
       <section class="section about" id="hola" aria-labelledby="hola-t">
         <div class="wrap">
           <div class="portrait">
-            <Image src={photo} alt="Hernán Marega" widths={[440, 538]} sizes="(min-width: 900px) 440px, 90vw" loading="lazy" />
+            <Image src={photo} alt="Hernán Marega" quality={90} loading="lazy" />
           </div>
           <div class="bio">
             <h2 id="hola-t">Hola, soy Hernán.</h2>

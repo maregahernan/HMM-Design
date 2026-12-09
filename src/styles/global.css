@@ -136,8 +136,10 @@ svg { flex: none; }
 .about { background: var(--mist); }
 .about .wrap { display: grid; gap: 36px 64px; align-items: center; }
 @media (min-width: 900px) { .about .wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
-.portrait { position: relative; aspect-ratio: 1; max-width: min(440px, 80%); width: 100%; margin-inline: auto; border-radius: 50%; background: var(--peach); overflow: hidden; }
-.portrait img { position: absolute; left: 50%; bottom: 0; width: 118%; max-width: none; translate: -50% 0; }
+.portrait { position: relative; width: min(360px, 80%); aspect-ratio: 1 / 1.2; margin-inline: auto; overflow: hidden; border-radius: 0 0 999px 999px; }
+.portrait::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 1; border-radius: 50%; background: var(--peach); }
+/* La cabeza sale por encima del círculo; los hombros los recorta la mitad inferior redondeada. */
+.portrait img { position: absolute; left: 50%; bottom: 0; width: 115%; max-width: none; height: auto; translate: -50% 0; }
 .bio { display: grid; gap: 18px; font-size: 1.13rem; }
 .ways { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 .ways span { background: #fff; padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: .96rem; }
@@ -192,4 +194,4 @@ svg { flex: none; }
 .field label i { font-style: normal; font-weight: 400; color: var(--muted); }
 @media (max-width: 939px) { .hero .wrap { gap: 36px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .pill, .wa-float { transition: none; } }
-@media (max-width: 899px) { .portrait { max-width: 300px; } }
+@media (max-width: 899px) { .portrait { width: min(300px, 80%); } }

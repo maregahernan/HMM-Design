@@ -141,8 +141,6 @@ svg { flex: none; }
 /* La cabeza sale por encima del círculo; los hombros los recorta la mitad inferior redondeada. */
 .portrait img { position: absolute; left: 50%; bottom: 0; width: 115%; max-width: none; height: auto; translate: -50% 0; }
 .bio { display: grid; gap: 18px; font-size: 1.13rem; }
-.ways { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-.ways span { background: #fff; padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: .96rem; }
 
 /* Contacto */
 .contact { background: var(--slate); color: #fff; }

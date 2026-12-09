@@ -1,0 +1,22 @@
+{
+  "name": "hm-servicios",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler pages dev dist",
+    "test": "node --test \"tests/*.test.ts\""
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "5.3.1",
+    "@fontsource-variable/sora": "5.3.1",
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "wrangler": "4.172.1"
+  }
+}

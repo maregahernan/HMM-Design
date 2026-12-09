@@ -1,0 +1,5 @@
+# Secretos para la función de contacto en local (wrangler pages dev). En producción se cargan en el panel de Cloudflare.
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+RESEND_API_KEY=
+CONTACT_TO=marega.hernan@gmail.com
+CONTACT_FROM=Web <contacto@tu-dominio.com>

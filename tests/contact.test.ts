@@ -46,3 +46,11 @@ test('todo válido: envía texto plano con reply_to', async () => {
   globalThis.fetch = orig;
   assert.equal(r.status, 200); assert.equal(sent.reply_to, good.email); assert.equal(sent.html, undefined);
 });
+
+test('worker: GET a /api/contact devuelve 405 y el resto va a los archivos estáticos', async () => {
+  const { default: worker } = await import('../worker/index.ts');
+  const assets = { fetch: async () => new Response('estatico') };
+  const e = { ...env, ASSETS: assets };
+  assert.equal((await worker.fetch(new Request('https://sitio.test/api/contact'), e)).status, 405);
+  assert.equal(await (await worker.fetch(new Request('https://sitio.test/'), e)).text(), 'estatico');
+});

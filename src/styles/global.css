@@ -35,13 +35,15 @@ svg { flex: none; }
 .pill-peach { background: var(--peach); color: var(--text); }
 .pill-ghost { border-color: rgb(255 255 255 / .5); color: #fff; }
 .pill-ghost:hover { background: rgb(255 255 255 / .1); }
+.pill-line { border-color: rgb(28 50 56 / .45); color: var(--text); }
+.pill-line:hover { background: rgb(28 50 56 / .06); }
 .pill-dark { background: var(--slate); color: #fff; }
 
 /* Nav */
 .nav { position: sticky; top: 0; z-index: 10; background: var(--slate); color: #fff; border-bottom: 1px solid rgb(255 255 255 / .12); }
 .nav .wrap { display: flex; align-items: center; gap: 28px; min-height: 72px; }
 .logo { white-space: nowrap; display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 600; }
-.logo b { display: grid; place-items: center; height: 42px; padding: 0 12px; border-radius: 12px; background: var(--peach); color: var(--slate); font: 700 1rem var(--display); letter-spacing: .02em; }
+.logo b { flex-shrink: 0; display: grid; place-items: center; height: 42px; padding: 0 12px; border-radius: 12px; background: var(--peach); color: var(--slate); font: 700 1rem var(--display); letter-spacing: .02em; }
 .links { display: flex; gap: 26px; margin-left: auto; }
 .links a { text-decoration: none; opacity: .85; font-weight: 500; white-space: nowrap; }
 .links a:hover { opacity: 1; }
@@ -75,9 +77,9 @@ svg { flex: none; }
 .t-fast { background: #dfe8f1; color: #2b5170; }
 .t-wip { background: #f3dde3; color: #7d3448; }
 @media (prefers-reduced-motion: no-preference) {
-  .rowp { animation: rise .5s ease-out both; }
-  .rowp:nth-child(2) { animation-delay: .15s; } .rowp:nth-child(3) { animation-delay: .3s; }
-  .rowp:nth-child(4) { animation-delay: .45s; } .rowp:nth-child(5) { animation-delay: .6s; }
+  .hero .rowp { animation: rise .5s ease-out both; }
+  .hero .rowp:nth-child(2) { animation-delay: .15s; } .hero .rowp:nth-child(3) { animation-delay: .3s; }
+  .hero .rowp:nth-child(4) { animation-delay: .45s; } .hero .rowp:nth-child(5) { animation-delay: .6s; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 
@@ -99,6 +101,34 @@ svg { flex: none; }
 .list b { display: block; }
 .list span { color: var(--muted); font-size: .98rem; }
 .path-new .list span { color: #5a4a35; }
+.notif { display: flex; align-items: center; gap: 14px; }
+.badge { position: relative; display: inline-block; font-style: normal; padding: 6px 14px; border-radius: 999px; background: var(--rose); color: var(--text); font-size: .85rem; font-weight: 700; }
+.badge::after { content: ''; position: absolute; top: -3px; right: -3px; width: 12px; height: 12px; border-radius: 50%; background: var(--slate); border: 2px solid var(--peach); }
+@property --likes { syntax: '<integer>'; inherits: false; initial-value: 0; }
+.likes { --likes: 248; counter-reset: likes var(--likes); color: #7d3448; }
+.likes::before { content: '♥ ' counter(likes); }
+
+/* Animaciones de entrada: .anim (en <html>) e .in los pone src/scripts/reveal.ts */
+@media (prefers-reduced-motion: no-preference) {
+  /* Listas con ✓ (Servicios y tarjeta de IA). --base retrasa toda la lista; --d escalona cada ítem. */
+  .anim [data-reveal]:not(.in) .list li, .anim [data-reveal]:not(.in) .notif > * { opacity: 0; }
+  .anim [data-reveal] .list li { position: relative; }
+  .anim [data-reveal] .list li:nth-child(2) { --d: .12s; } .anim [data-reveal] .list li:nth-child(3) { --d: .24s; }
+  .anim [data-reveal] .list li:nth-child(4) { --d: .36s; } .anim [data-reveal] .list li:nth-child(5) { --d: .48s; }
+  .anim [data-reveal] .list li:nth-child(6) { --d: .6s; } .anim [data-reveal] .list li:nth-child(7) { --d: .72s; }
+  /* Tapa del mismo color que el círculo: al correrse, el ✓ parece dibujarse de izquierda a derecha. */
+  .anim [data-reveal] .list li::after { content: ''; position: absolute; left: 0; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--slate); clip-path: inset(0 0 0 100%); }
+  .anim [data-reveal]:not(.in) .list li::after { clip-path: inset(0); }
+  .anim .in .list li { animation: rise .45s ease-out calc(var(--base, 0s) + var(--d, 0s)) both; }
+  .anim .in .list li::before { animation: pop .35s cubic-bezier(.3, 1.6, .6, 1) calc(var(--base, 0s) + var(--d, 0s) + .1s) both; }
+  .anim .in .list li::after { animation: draw .35s ease-out calc(var(--base, 0s) + var(--d, 0s) + .3s) both; }
+  .anim .in .badge { animation: pop .5s cubic-bezier(.3, 1.6, .6, 1) .2s both; }
+  .anim .in .badge::after { animation: ping 1s ease-out .7s 2; }
+}
+@keyframes pop { from { transform: scale(0); } }
+@keyframes draw { from { clip-path: inset(0); } to { clip-path: inset(0 0 0 100%); } }
+@keyframes ping { from { box-shadow: 0 0 0 0 rgb(48 82 92 / .6); } to { box-shadow: 0 0 0 10px rgb(48 82 92 / 0); } }
+@keyframes count { from { --likes: 0; } }
 @media (min-width: 700px) { .path-fix .list { grid-template-columns: 1fr 1fr; gap: 16px 28px; } }
 
 /* ¿Te suena? */
@@ -111,6 +141,26 @@ svg { flex: none; }
 .steps li { counter-increment: s; display: grid; gap: 8px; align-content: start; }
 .steps li::before { content: counter(s); display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--slate); color: #fff; font: 700 1.15rem var(--display); }
 .steps b { font-size: 1.15rem; }
+.steps li { position: relative; }
+/* Línea que une un paso con el siguiente (solo cuando están en fila) */
+@media (min-width: 800px) { .steps li:not(:last-child)::after { content: ''; position: absolute; top: 24px; left: 58px; width: calc(100% - 44px); height: 2px; border-radius: 2px; background: rgb(48 82 92 / .45); transform-origin: left; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim .bubbles:not(.in) .bubble, .anim .steps:not(.in) li { opacity: 0; }
+  .anim .bubble:nth-child(2) { --d: .6s; } .anim .bubble:nth-child(3) { --d: 1.2s; }
+  .anim .bubble:nth-child(4) { --d: 1.8s; } .anim .bubble:nth-child(5) { --d: 2.4s; } .anim .bubble:nth-child(6) { --d: 3s; }
+  /* Cada mensaje llega con "escribiendo…" (tres puntos) y después aparece el texto. */
+  .anim .bubbles.in .bubble { animation: msg 1s ease-out var(--d, 0s) both; }
+  .anim .bubbles.in .bubble::before { content: ''; position: absolute; left: 20px; top: calc(50% - 4px); width: 36px; height: 8px; background: radial-gradient(circle, var(--muted) 3.5px, transparent 4px) 0 0 / 12px 8px repeat-x; animation: typing 1s linear var(--d, 0s) both; }
+  /* Los pasos esperan a que terminen los mensajes (data-after en el HTML). */
+  .anim .steps li:nth-child(2) { --d: .45s; } .anim .steps li:nth-child(3) { --d: .9s; } .anim .steps li:nth-child(4) { --d: 1.35s; }
+  .anim .steps.in li { animation: rise .45s ease-out var(--d, 0s) both; }
+  .anim .steps.in li::before { animation: pop .4s cubic-bezier(.3, 1.6, .6, 1) var(--d, 0s) both; }
+  .anim .steps.in li::after { animation: grow .4s ease-in-out calc(var(--d, 0s) + .25s) both; }
+}
+@keyframes msg { 0% { opacity: 0; transform: translateY(12px) scale(.92); color: transparent; } 15% { opacity: 1; transform: none; color: transparent; } 60% { color: transparent; } }
+@keyframes typing { 0%, 15% { opacity: 0; } 25%, 45% { opacity: 1; } 35% { opacity: .35; } 55%, 100% { opacity: 0; } }
+@keyframes grow { from { transform: scaleX(0); } }
 
 /* IA */
 .ai { background: var(--teal); color: #0f2a2f; }
@@ -122,6 +172,73 @@ svg { flex: none; }
 .names span { background: rgb(255 255 255 / .35); padding: 7px 14px; border-radius: 999px; font-weight: 600; font-size: .95rem; }
 .ai-card { background: #fff; border-radius: 28px; padding: clamp(24px, 3vw, 36px); display: grid; gap: 18px; }
 .ai-card h3 { color: var(--slate); }
+/* Resaltador detrás de "de forma práctica" (cubre la letra entera); se pinta al final de la animación. */
+.hl { padding: .05em .3em; margin-inline: -.1em; border-radius: .35em; background: linear-gradient(var(--peach), var(--peach)) no-repeat 0 0 / 100% 100%; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Del ruido al orden: cada etiqueta arranca desparramada, tiembla y se acomoda en la fila. */
+  .anim .ai { overflow-x: clip; }
+  .anim .names span:nth-child(1) { --x: 40px; --y: 30px; --r: -14deg; }
+  .anim .names span:nth-child(2) { --x: -30px; --y: -26px; --r: 10deg; --d: .06s; }
+  .anim .names span:nth-child(3) { --x: 70px; --y: -12px; --r: 18deg; --d: .12s; }
+  .anim .names span:nth-child(4) { --x: -60px; --y: 24px; --r: -8deg; --d: .18s; }
+  .anim .names span:nth-child(5) { --x: -20px; --y: -34px; --r: 12deg; --d: .24s; }
+  .anim [data-reveal]:not(.in) .names span { opacity: 0; }
+  .anim .in .names span { animation: settle 1.6s var(--d, 0s) both; }
+  .anim .ai-card { --base: 1.3s; }
+  .anim [data-reveal]:not(.in) .hl { background-size: 0 100%; }
+  .anim .in .hl { animation: mark .6s ease-out 2s both; }
+}
+@keyframes settle {
+  0% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+  12%, 32%, 52% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+  22%, 42% { transform: translate(calc(var(--x) + 4px), calc(var(--y) - 3px)) rotate(calc(var(--r) * -.5)); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes mark { from { background-size: 0 100%; } }
+
+/* Redes (novedad): fondo durazno y un celular dibujado en CSS con un perfil que se arma solo. */
+.social { background: var(--peach); }
+.social .wrap { display: grid; gap: 48px; align-items: center; }
+@media (min-width: 940px) { .social .wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .phone-wrap { order: -1; } }
+.social-copy { display: grid; gap: 22px; justify-items: start; }
+.social-copy p { font-size: 1.2rem; max-width: 34em; }
+
+.phone-wrap { position: relative; width: min(360px, 100%); justify-self: center; padding-block: 24px; }
+.phone { width: 236px; margin-inline: auto; padding: 26px 14px 30px; background: #fff; border: 10px solid var(--text); border-radius: 40px; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .45); position: relative; }
+.phone::before { content: ''; position: absolute; top: 8px; left: 50%; translate: -50% 0; width: 64px; height: 8px; border-radius: 999px; background: var(--text); }
+.phone::after { content: ''; position: absolute; bottom: 10px; left: 50%; translate: -50% 0; width: 70px; height: 4px; border-radius: 999px; background: #d5dde3; }
+.ph-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.ph-avatar { flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: var(--slate); box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--rose); }
+.ph-head div { display: grid; gap: 7px; flex: 1; }
+.ph-head div i { height: 8px; border-radius: 999px; background: #e3e9ee; }
+.ph-head div i:first-child { width: 70%; background: #c9d4dc; }
+.ph-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.ph-grid i { aspect-ratio: 1; border-radius: 4px; background: var(--mist); position: relative; }
+.ph-grid i:nth-child(6n+1) { background: var(--slate); } .ph-grid i:nth-child(6n+2) { background: var(--rose); }
+.ph-grid i:nth-child(6n+3) { background: var(--teal); } .ph-grid i:nth-child(6n+5) { background: var(--steel); }
+.ph-grid i:nth-child(6n) { background: var(--peach); }
+.ph-grid .reel::after { content: '▶'; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: .8rem; font-style: normal; }
+
+.note { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #fff; color: var(--text); font-size: .9rem; font-weight: 700; white-space: nowrap; box-shadow: 0 12px 24px -12px rgb(0 0 0 / .35); }
+.note::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+.n1 { top: 12%; left: 0; } .n1::before { display: none; }
+.n2 { top: 44%; right: 0; }
+.n3 { bottom: 14%; left: 2%; } .n3::before { background: var(--steel); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim .social [data-reveal]:not(.in) :is(.phone, .ph-grid i, .note) { opacity: 0; }
+  .anim .social .in .phone { animation: rise .6s ease-out both; }
+  /* Las publicaciones se suman de a una, en diagonal, como un perfil que se completa. */
+  .anim .ph-grid i:nth-child(2), .anim .ph-grid i:nth-child(4) { --d: .15s; }
+  .anim .ph-grid i:nth-child(3), .anim .ph-grid i:nth-child(5), .anim .ph-grid i:nth-child(7) { --d: .3s; }
+  .anim .ph-grid i:nth-child(6), .anim .ph-grid i:nth-child(8) { --d: .45s; } .anim .ph-grid i:nth-child(9) { --d: .6s; }
+  .anim .social .in .ph-grid i { animation: pop .4s cubic-bezier(.3, 1.5, .6, 1) calc(.5s + var(--d, 0s)) both; }
+  .anim .social .in .note { animation: bubble .5s cubic-bezier(.3, 1.5, .6, 1) var(--n) both; }
+  .anim .n1 { --n: 1.4s; } .anim .n2 { --n: 1.8s; } .anim .n3 { --n: 2.2s; }
+  .anim .social .in .n1 .likes { animation: count 1.2s ease-out 1.5s both; }
+}
+@keyframes bubble { from { opacity: 0; transform: translateY(10px) scale(.7); } }
 
 /* A medida */
 .fixes { display: grid; gap: 14px; }
@@ -132,6 +249,18 @@ svg { flex: none; }
 .fix p:last-child { color: var(--muted); }
 @media (max-width: 799px) { .fix i { rotate: 90deg; width: 36px; height: 36px; } }
 
+/* Problema → solución: la flecha viaja girando ("procesa") y al llegar destapa la solución.
+   Va en transform, que se aplica después de rotate: en celular la flecha viaja hacia abajo. */
+@media (prefers-reduced-motion: no-preference) {
+  .anim [data-reveal]:not(.in) .fix { opacity: 0; }
+  .anim .fix:nth-child(2) { --d: .35s; } .anim .fix:nth-child(3) { --d: .7s; } .anim .fix:nth-child(4) { --d: 1.05s; }
+  .anim .in .fix { animation: rise .45s ease-out var(--d, 0s) both; }
+  .anim .in .fix i { animation: travel .7s cubic-bezier(.2, .7, .3, 1) calc(var(--d, 0s) + .15s) both; }
+  .anim .in .fix p:last-child { animation: unveil .5s ease-out calc(var(--d, 0s) + .6s) both; }
+}
+@keyframes travel { from { opacity: 0; transform: translateX(-48px) rotate(-360deg); } 30% { opacity: 1; } }
+@keyframes unveil { from { opacity: 0; clip-path: inset(-.3em 100% -.3em 0); } to { clip-path: inset(-.3em -1em -.3em 0); } }
+
 /* Quién soy */
 .about { background: var(--mist); }
 .about .wrap { display: grid; gap: 36px 64px; align-items: center; }
@@ -141,6 +270,17 @@ svg { flex: none; }
 /* La cabeza sale por encima del círculo; los hombros los recorta la mitad inferior redondeada. */
 .portrait img { position: absolute; left: 50%; bottom: 0; width: 115%; max-width: none; height: auto; translate: -50% 0; }
 .bio { display: grid; gap: 18px; font-size: 1.13rem; }
+
+/* Quién soy: el círculo se dibuja, la foto asoma desde adentro (la recorta el borde redondeado) y el texto sigue en cascada. */
+@media (prefers-reduced-motion: no-preference) {
+  .anim [data-reveal]:not(.in) .portrait::before, .anim [data-reveal]:not(.in) .portrait img, .anim [data-reveal]:not(.in) .bio > * { opacity: 0; }
+  .anim .in .portrait::before { animation: pop .6s cubic-bezier(.3, 1.4, .6, 1) both; }
+  .anim .in .portrait img { animation: emerge .9s cubic-bezier(.2, .8, .3, 1) .35s both; }
+  .anim .bio > :nth-child(1) { --d: .7s; } .anim .bio > :nth-child(2) { --d: .9s; }
+  .anim .bio > :nth-child(3) { --d: 1.1s; } .anim .bio > :nth-child(4) { --d: 1.3s; }
+  .anim .in .bio > * { animation: rise .5s ease-out var(--d, 0s) both; }
+}
+@keyframes emerge { from { opacity: 0; transform: translateY(45%); } 40% { opacity: 1; } }
 
 /* Contacto */
 .contact { background: var(--slate); color: #fff; }

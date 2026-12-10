@@ -53,6 +53,8 @@ const steps = [
   ['Hago crecer', 'Nuevas funciones y modernización por partes.'],
 ];
 const aiNames = ['ChatGPT', 'Claude', 'Copilot', 'Agentes', 'Automatizaciones'];
+// Grilla del perfil dibujado: true = reel (lleva ▶).
+const feed = [false, true, false, false, false, true, true, false, false];
 const aiHelp = [
   ['Te la explico en criollo', 'Qué puede hacer por tu negocio y qué no.'],
   ['Buscamos dónde suma', 'Tareas que se pueden automatizar o hacer más rápido.'],
@@ -69,6 +71,7 @@ const tipos = [
   'Sistema a medida',
   'Mejorar un sistema existente',
   'Ayuda con IA',
+  'Redes sociales y contenido',
   'Consultoría o diagnóstico',
   'Otra consulta',
 ];
@@ -117,6 +120,7 @@ const jsonLd = JSON.stringify({
           <a href="#caminos">Servicios</a>
           <a href="#suena">Sistemas existentes</a>
           <a href="#ia">IA</a>
+          <a href="#redes">Redes</a>
           <a href="#medida">A medida</a>
           <a href="#hola">Quién soy</a>
         </nav>
@@ -150,12 +154,12 @@ const jsonLd = JSON.stringify({
             <p>No importa si tu idea recién empieza o si tu sistema ya tiene años: hay un camino para cada caso.</p>
           </div>
           <div class="paths">
-            <div class="path path-new">
+            <div class="path path-new" data-reveal>
               <h3>Empezamos de cero</h3>
               <p class="q">¿Querés hacer crecer tu emprendimiento? Empezá con una landing page moderna, profesional y segura.</p>
               <ul class="list">{fromScratch.map(([t, d]) => <li><div><b>{t}</b><span>{d}</span></div></li>)}</ul>
             </div>
-            <div class="path path-fix">
+            <div class="path path-fix" data-reveal>
               <h3>Mejoramos lo que ya tenés</h3>
               <p class="q">Tu sistema funciona, pero necesita más. No hace falta tirarlo: lo entiendo y trabajo sobre él.</p>
               <ul class="list">{onExisting.map(([t, d]) => <li><div><b>{t}</b><span>{d}</span></div></li>)}</ul>
@@ -167,21 +171,44 @@ const jsonLd = JSON.stringify({
       <section class="section sound" id="suena" aria-labelledby="suena-t">
         <div class="wrap">
           <div class="intro"><h2 id="suena-t">¿Te suena alguna de estas?</h2></div>
-          <div class="bubbles">{bubbles.map((b) => <span class="bubble">{b}</span>)}</div>
-          <ol class="steps">{steps.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}</ol>
+          <div class="bubbles" data-reveal>{bubbles.map((b) => <span class="bubble">{b}</span>)}</div>
+          <ol class="steps" data-reveal data-after="#suena .bubbles">{steps.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}</ol>
         </div>
       </section>
 
       <section class="section ai" id="ia" aria-labelledby="ia-t">
-        <div class="wrap">
+        <div class="wrap" data-reveal>
           <div class="ai-copy">
             <h2 id="ia-t">Todo el mundo habla de IA. ¿Y vos no sabés por dónde empezar?</h2>
             <div class="names">{aiNames.map((n) => <span>{n}</span>)}</div>
-            <p>Escuchás esos nombres en todos lados, pero nadie te explica qué le sirve a tu negocio. Tranquilo: yo te ayudo a entenderla y a usarla, sin humo.</p>
+            <p>Escuchás esos nombres en todos lados, pero nadie te explica qué le sirve a tu negocio. Tranquilo: yo te ayudo a entenderla y a usarla, <span class="hl">de forma práctica</span>.</p>
           </div>
           <div class="ai-card">
             <h3>Cómo te ayudo con la IA</h3>
             <ul class="list">{aiHelp.map(([t, d]) => <li><div><b>{t}</b><span>{d}</span></div></li>)}</ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section social" id="redes" aria-labelledby="redes-t">
+        <div class="wrap" data-reveal>
+          <div class="social-copy">
+            <div class="notif"><em class="badge">Novedad</em></div>
+            <h2 id="redes-t">¿Te cuesta crear contenido de calidad para Instagram o TikTok?</h2>
+            <p>¿No tenés tiempo para las redes? Yo me ocupo de todo. Vos seguí con tu negocio.</p>
+            <div class="btns">
+              <a class="pill pill-dark" href="#contacto">Quiero que me ayudes</a>
+              <a class="pill pill-line" href={contact.whatsapp} target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa" /></svg>WhatsApp</a>
+            </div>
+          </div>
+          <div class="phone-wrap" role="img" aria-label="Ilustración: el perfil de tu negocio se llena de publicaciones y recibe likes, seguidores y mensajes">
+            <div class="phone">
+              <div class="ph-head"><i class="ph-avatar"></i><div><i></i><i></i></div></div>
+              <div class="ph-grid">{feed.map((reel) => <i class={reel ? 'reel' : undefined}></i>)}</div>
+            </div>
+            <span class="note n1"><span class="likes"></span></span>
+            <span class="note n2">+12 seguidores</span>
+            <span class="note n3">Nuevo mensaje</span>
           </div>
         </div>
       </section>
@@ -192,19 +219,19 @@ const jsonLd = JSON.stringify({
             <h2 id="medida-t">¿Tenés una necesidad que ninguna herramienta resuelve?</h2>
             <p>Contame el problema, no la tecnología. Del resto me ocupo yo.</p>
           </div>
-          <div class="fixes">{fixes.map(([p, s]) => <div class="fix"><p>{p}</p><i aria-hidden="true">→</i><p>{s}</p></div>)}</div>
+          <div class="fixes" data-reveal>{fixes.map(([p, s]) => <div class="fix"><p>{p}</p><i aria-hidden="true">→</i><p>{s}</p></div>)}</div>
         </div>
       </section>
 
       <section class="section about" id="hola" aria-labelledby="hola-t">
-        <div class="wrap">
+        <div class="wrap" data-reveal>
           <div class="portrait">
             <Image src={photo} alt="Hernán Marega" quality={90} loading="lazy" />
           </div>
           <div class="bio">
             <h2 id="hola-t">Hola, soy Hernán.</h2>
-            <p>Me gusta meterme en un sistema que escribió otro, entender cómo piensa y dejarlo andando mejor que antes. Y también lo contrario: agarrar una idea que todavía está en una servilleta y convertirla en algo que tu equipo usa todos los días.</p>
-            <p>Uso inteligencia artificial todos los días como herramienta de trabajo, así que sé separar lo que te sirve de lo que es pura moda.</p>
+            <p>Soy técnico en informática y trabajo en IT desde 2019. Me gusta meterme en un sistema que escribió otro, entender cómo piensa y dejarlo andando mejor que antes. Y también lo contrario: agarrar una idea que todavía está en una servilleta y convertirla en algo que tu equipo usa todos los días.</p>
+            <p>Uso inteligencia artificial todos los días como herramienta de trabajo, así que sé separar lo que te sirve de lo que es pura moda. Y ahora sumé algo nuevo: me ocupo de las redes de tu negocio, desde el contenido hasta el manejo de las cuentas, para que vos te dediques a lo tuyo.</p>
             <p>Antes de programar trabajé en administración y coordinando equipos. Por eso no te voy a hablar en difícil: primero entiendo cómo trabajás, después escribo código.</p>
           </div>
         </div>
@@ -259,5 +286,6 @@ const jsonLd = JSON.stringify({
 
     <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <script src="../scripts/contact.ts"></script>
+    <script src="../scripts/reveal.ts"></script>
   </body>
 </html>

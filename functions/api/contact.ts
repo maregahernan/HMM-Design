@@ -15,6 +15,7 @@ export const TIPOS = [
   'Sistema a medida',
   'Mejorar un sistema existente',
   'Ayuda con IA',
+  'Redes sociales y contenido',
   'Consultoría o diagnóstico',
   'Otra consulta',
 ];

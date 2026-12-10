@@ -11,6 +11,7 @@ test('acepta un formulario válido', () => assert.equal(validate(fd(good)).ok, t
 test('rechaza saltos de línea en el nombre (inyección de cabeceras)', () => assert.equal(validate(fd({ ...good, nombre: 'Ana\r\nBcc: x@y.com' })).ok, false));
 test('rechaza email inválido', () => assert.equal(validate(fd({ ...good, email: 'ana@' })).ok, false));
 test('acepta Ayuda con IA', () => assert.equal(validate(fd({ ...good, tipo: 'Ayuda con IA' })).ok, true));
+test('acepta Redes sociales y contenido', () => assert.equal(validate(fd({ ...good, tipo: 'Redes sociales y contenido' })).ok, true));
 test('rechaza tipo fuera de la lista', () => assert.equal(validate(fd({ ...good, tipo: 'hack' })).ok, false));
 test('rechaza mensaje corto o largo', () => {
   assert.equal(validate(fd({ ...good, mensaje: 'hola' })).ok, false);
